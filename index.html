@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DWIIRA Virtual Staging Studio</title>
+  <script> try { var l = localStorage.getItem("forme-lang") || "ar"; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; } catch (e) { } </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;800&family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/theme.css">
+
+</head>
+
+<body>
+
+  <header class="wrap">
+    <nav>
+      <div class="logo-section" href="#top">
+        <img src="assets/logo1.png" class="logo-img">
+        <a class="logo" href="#top">DWIIRA</a>
+      </div>
+
+      <ul>
+        <li><a href="#work" data-i18n="nav.work">Work</a></li>
+        <li><a href="#services" data-i18n="nav.services">Services</a></li>
+        <li><a href="#process" data-i18n="nav.process">Process</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Language" data-i18n-aria="lang.aria">
+        <button type="button" data-lang="ar" aria-pressed="true">AR</button>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <figure class="hero-photo">
+        <img src="assets/hero-home-office.jpe" alt="Cozy modern green home office design" data-i18n-alt="hero.alt">
+      </figure>
+      <div class="hero-copy">
+        <div class="tags"><span class="tag" data-i18n="hero.tag1">Virtual staging</span><span class="tag o"
+            data-i18n="hero.tag2">Interior redesign</span><span class="tag l" data-i18n="hero.tag3">Marketing
+            visuals</span></div>
+        <h1 data-i18n="hero.title">Empty rooms. Full stories.</h1>
+        <p data-i18n="hero.text">We turn empty property photos into furnished, photorealistic rooms that help buyers
+          picture their future home.</p>
+        <div class="btns"><a class="btn" href="#work" data-i18n="hero.cta1">See the work</a><a class="btn alt"
+            href="#contact" data-i18n="hero.cta2">Send your photos</a></div>
+      </div>
+    </div>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="head">
+          <h2 data-i18n="svc.title">What I
+            do</h2>
+          <p data-i18n="svc.lead">Four ways to present a property better, from a single photo to a full set of listing
+            images.</p>
+        </div>
+        <div class="four">
+          <div class="svc">
+            <div class="num">01</div>
+            <h3 data-i18n="svc1.t">Virtual staging</h3>
+            <p data-i18n="svc1.d">Furniture and decor added to empty rooms, sized and lit to match the photo.</p>
+          </div>
+          <div class="svc">
+            <div class="num">02</div>
+            <h3 data-i18n="svc2.t">Interior redesign</h3>
+            <p data-i18n="svc2.d">Replace dated furniture and finishes with a new style, keeping the architecture.</p>
+          </div>
+          <div class="svc">
+            <div class="num">03</div>
+            <h3 data-i18n="svc3.t">Listing visuals</h3>
+            <p data-i18n="svc3.d">Image sets prepared for property portals, social media and brochures.</p>
+          </div>
+          <div class="svc">
+            <div class="num">04</div>
+            <h3 data-i18n="svc4.t">Style options</h3>
+            <p data-i18n="svc4.d">Show the same room in two or three styles so buyers see its range.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="head">
+          <h2 data-i18n="work.title">Selected
+            work</h2>
+          <p data-i18n="work.lead">Every pair uses the same original photograph. Only furniture and decor are added.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects by room" data-i18n-aria="filter.aria">
+          <button aria-pressed="true" data-f="all" data-i18n="filter.all">All</button>
+          <button aria-pressed="false" data-f="living" data-i18n="filter.living">Living rooms</button>
+          <button aria-pressed="false" data-f="bedroom" data-i18n="filter.bedroom">Bedrooms</button>
+          <button aria-pressed="false" data-f="studio" data-i18n="filter.studio">Studios</button>
+        </div>
+        <div class="grid">
+          <article class="card" data-t="living">
+            <div class="cmp" data-room="1"></div>
+            <h3 data-i18n="card1.t">Scandinavian living room</h3>
+            <div class="meta"><span class="tag o" data-i18n="room.living">Living room</span><span class="tag l"
+                data-i18n="tag.concept">Concept</span></div>
+          </article>
+          <article class="card" data-t="bedroom">
+            <div class="cmp" data-room="2"></div>
+            <h3 data-i18n="card2.t">Calm modern bedroom</h3>
+            <div class="meta"><span class="tag o" data-i18n="room.bedroom">Bedroom</span><span class="tag l"
+                data-i18n="tag.concept">Concept</span></div>
+          </article>
+          <article class="card" data-t="studio">
+            <div class="cmp" data-room="3"></div>
+            <h3 data-i18n="card3.t">Small studio</h3>
+            <div class="meta"><span class="tag o" data-i18n="room.studio">Studio</span><span class="tag l"
+                data-i18n="tag.concept">Concept</span></div>
+          </article>
+        </div>
+        <p class="note" data-i18n="work.note">Preview only. These illustrated rooms stand in for your real before and
+          after photographs.</p>
+      </div>
+    </section>
+
+    <section class="band" id="process">
+      <div class="wrap">
+        <h2 data-i18n="proc.title">How it
+          works</h2>
+        <p class="lead" data-i18n="proc.lead">Send me photos of the empty rooms and I return staged images, usually
+          within a few days.</p>
+        <div class="steps">
+          <div data-i18n="step1">Send photos</div>
+          <div data-i18n="step2">Choose style</div>
+          <div data-i18n="step3">I stage</div>
+          <div data-i18n="step4">Delivery</div>
+        </div>
+        <div class="stepsp">
+          <p data-i18n="stepd1">Share clear, well-lit photos of each room by WhatsApp or email.</p>
+          <p data-i18n="stepd2">Pick from modern, Scandinavian, minimalist, luxury or Moroccan.</p>
+          <p data-i18n="stepd3">I add furniture and decor, then check the result against the original.</p>
+          <p data-i18n="stepd4">You receive high-resolution images marked as virtually staged.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about">
+        <div class="portrait">
+          <img src="assets/brand.png" alt="Brand photo" data-i18n-alt="about.alt">
+        </div>
+        <div>
+          <h2 data-i18n="about.title">About
+            me</h2>
+          <p data-i18n="about.p1">I'm a virtual staging artist based in Casablanca. I help agents and owners present
+            empty properties so buyers can see how the space can be lived in.</p>
+          <p data-i18n="about.p2">Every image keeps the room's real walls, windows and proportions. Only the furnishings
+            are new.</p>
+          <div class="tags" style="margin-top:20px"><span class="tag" data-i18n="about.t1">Detail-oriented</span><span
+              class="tag o" data-i18n="about.t2">Fast turnaround</span><span class="tag l" data-i18n="about.t3">Honest
+              labelling</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="padding-top:20px" class="con">
+      <div class="wrap contact">
+        <h2 class="display" data-i18n="contact.title">Get
+          in touch</h2>
+        <div>
+          <p style="max-width:380px;color:var(--muted)" data-i18n="contact.lead">Have an empty property? Send one room
+            photo and I'll stage a free sample.</p>
+          <div class="ch">
+            <a href="#"><span class="ic">WA</span><span>WhatsApp<small dir="ltr">+212 6 00 00 00 00</small></span></a>
+            <a href="#"><span class="ic">IG</span><span>Instagram<small dir="ltr">@yourhandle</small></span></a>
+            <a href="#"><span class="ic">@</span><span><span data-i18n="contact.email">Email</span><small
+                  dir="ltr">hello@yourdomain.com</small></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span data-i18n="footer.1">DWIIRA is a placeholder name.</span>
+    <span data-i18n="footer.2">Portfolio images are concept demonstrations.</span>
+  </footer>
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/slider.js"></script>
+  <script src="js/lang/en.js"></script>
+  <script src="js/lang/fr.js"></script>
+  <script src="js/lang/ar.js"></script>
+  <script src="js/i18n.js"></script>
+
+</body>
+
+</html>
