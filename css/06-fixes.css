@@ -1,0 +1,73 @@
+/* DWIIRA — fixes layered on top of 01–05 (load last) */
+
+/* Contrast: darker terracotta passes AA with cream text (~4.8:1) */
+:root { --terracotta: #9A5338; --muted: #6A5F54; }
+
+/* Services: no fake bold on Anton, brighter gold in the sheen, safe if JS fails */
+.services .services-head h2 {
+  font-weight: 400;
+  background-image: linear-gradient(100deg, var(--svc-cream), #D8B878, var(--svc-cream));
+}
+.services .services-card h3 { font-weight: 400; }
+html:not(.js) .services .services-in { opacity: 1; transform: none; filter: none; }
+
+/* Remove the stray Reem Kufi on Latin headings */
+html:not([lang="ar"]) .services h2 { font-family: "Anton", Impact, sans-serif; }
+
+/* Process band: stronger overlay for legibility */
+.band {
+  background-image:
+    linear-gradient(rgba(36, 27, 22, .62), rgba(36, 27, 22, .62)),
+    url("../assets/bg-process.png");
+}
+
+/* Arabic: no clipped ascenders, lighter hero */
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { line-height: 1.35; }
+html[lang="ar"] .hero h1 { font-size: clamp(48px, 7vw, 96px); }
+
+/* Hero: copy first in LTR */
+html[dir="ltr"] .hero-copy { order: -1; }
+
+/* Contact footer must not stretch like .wrap */
+.con > footer.wrap { flex: 0 0 auto; }
+
+/* Header + logo */
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--cream); border-bottom: 1px solid rgba(69,55,47,.12); }
+.site-header nav { position: relative; padding: 12px 0; gap: 12px; }
+.logo-section { width: auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-img { width: auto; height: 44px; }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.nav-quote { padding: 9px 18px; }
+.menu-btn { display: none; background: none; border: 1.5px solid var(--olive); color: var(--olive);
+  border-radius: 999px; padding: 8px 14px; font: 600 12px "Poppins", sans-serif; cursor: pointer; }
+
+/* Slider is direction-independent */
+.cmp { direction: ltr; }
+
+/* Style chips */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { font: 600 11px "Poppins", sans-serif; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--ink); border: 1.5px solid var(--olive-d); }
+.chip[aria-pressed="true"] { background: var(--olive-d); color: var(--cream); }
+html[lang="ar"] .chip, html[lang="ar"] .filters button { font-family: "Tajawal", sans-serif; }
+
+/* Floating WhatsApp (mobile) */
+.wa-float { display: none; position: fixed; bottom: 16px; inset-inline-end: 16px; z-index: 60;
+  background: #1f7a4d; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px;
+  padding: 14px 18px; border-radius: 999px; box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+
+.con .btns { margin-top: 28px; }
+
+@media (max-width: 900px) {
+  .menu-btn { display: inline-block; }
+  .nav-quote { display: none; }
+  .site-header nav ul { display: none; }
+  .site-header nav.open ul {
+    display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%;
+    inset-inline: 0; background: var(--cream); padding: 8px 20px 16px;
+    border-bottom: 1px solid rgba(69,55,47,.15);
+  }
+  .site-header nav.open ul a { display: block; padding: 12px 0; font-size: 16px; }
+  .wa-float { display: inline-block; }
+  .logo { font-size: 30px; }
+}

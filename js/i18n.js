@@ -1,13 +1,18 @@
 /* DWIIRA i18n: load js/lang/*.js first, then this file. */
 (function () {
-  var DEFAULT = "ar", RTL = ["ar"], KEY = "forme-lang";
+  var DEFAULT = "ar", RTL = ["ar"], KEY = "dwiira-lang";
   var dict = window.I18N || {};
 
-  function stored() {
+  function detect() {
     try { var s = localStorage.getItem(KEY); if (s && dict[s]) return s; } catch (e) {}
+    var list = navigator.languages || [navigator.language || ""];
+    for (var i = 0; i < list.length; i++) {
+      var c = String(list[i]).slice(0, 2).toLowerCase();
+      if (dict[c]) return c;
+    }
     return DEFAULT;
   }
-  var lang = stored();
+  var lang = detect();
 
   function has(k) { return dict[lang] && dict[lang][k] !== undefined; }
   function t(k) {
@@ -27,7 +32,6 @@
     root.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
       if (has(el.dataset.i18nAlt)) el.setAttribute("alt", t(el.dataset.i18nAlt));
     });
-    // refresh slider announcements
     root.querySelectorAll(".cmp input").forEach(function (inp) {
       inp.setAttribute("aria-valuetext", t("slider.visible").replace("{n}", 100 - inp.value));
     });
@@ -45,10 +49,12 @@
     document.querySelectorAll("[data-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", b.dataset.lang === l);
     });
+    document.dispatchEvent(new CustomEvent("langchange", { detail: l }));
   }
 
   window.t = t;
   window.setLang = set;
+  window.applyI18n = apply;   // call after injecting new markup
   document.querySelectorAll("[data-lang]").forEach(function (b) {
     b.addEventListener("click", function () { set(b.dataset.lang); });
   });

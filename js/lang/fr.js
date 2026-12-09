@@ -83,7 +83,7 @@ window.I18N.fr = {
 
   "contact.email": "E-mail",
 
-  "footer.1": "DWIIRA, votre studio de home staging virtuel.",
+  "footer.1": "DWIIRA, votre studio du staging virtuel.",
   "footer.2": "Les images présentées dans notre portfolio sont des démonstrations de concepts.",
 
   "slider.before": "AVANT",
