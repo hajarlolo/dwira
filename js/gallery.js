@@ -12,7 +12,13 @@ const PROJECTS = [
       minimalism: "LR-001-Minimalism.png",
       scandinavian: "LR-001-scandinavian.png"
     }
-  }
+  },
+  {id: "BR-001",
+    category: "bedroom",
+    folder: "portfolio/Bedrooms/BR-001",
+    original: "Capture d'écran 2026-07-03 235007.png",
+    styles: {
+      moroccan: "Capture d'écran 2026-07-10 203613.png",}}
   // Add new projects below.
 ];
 
