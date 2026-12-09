@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ماذا أقدّم — Services section concept</title>
+  <meta name="claude:search"
+    content="A redesigned Arabic services section with a slowly drifting emerald and gold marble background, a large headline and four service cards. A gold light follows the cursor across the cards. Concept for a real-estate virtual staging website.">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap">
+  <style>
+    :root {
+      --ink: #06130f;
+      --deep: #0b2a22;
+      --jade: #2f7d68;
+      --gold: #d3a35a;
+      --gold-hi: #f1d796;
+      --cream: #fbf3cf;
+      --muted: #d9e6dc;
+      --card: rgba(6, 19, 15, .55);
+      --line: rgba(211, 163, 90, .28);
+      color-scheme: dark;
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root {
+        --ink: #06130f
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --ink: #06130f
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0
+    }
+
+    :root {
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    html,
+    body {
+      background: var(--ink)
+    }
+
+    body {
+      font-family: "Tajawal", system-ui, sans-serif;
+      color: var(--cream);
+      overflow-x: hidden
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      align-content: center;
+      gap: 56px;
+      padding: clamp(32px, 6vw, 96px) clamp(20px, 6vw, 96px);
+      isolation: isolate;
+      overflow: hidden;
+      background: radial-gradient(120% 90% at 80% 10%, #2c7461 0%, #0f3c31 45%, #06130f 100%)
+    }
+
+    /* marble: two drifting vein layers */
+    .marble {
+      position: absolute;
+      inset: -12%;
+      z-index: -2;
+      width: 124%;
+      height: 124%;
+      opacity: .9;
+      mix-blend-mode: screen
+    }
+
+    .marble.a {
+      animation: drift 38s ease-in-out infinite alternate
+    }
+
+    .marble.b {
+      opacity: .55;
+      animation: drift 52s ease-in-out infinite alternate-reverse
+    }
+
+    @keyframes drift {
+      from {
+        transform: translate3d(-2%, -1%, 0) scale(1)
+      }
+
+      to {
+        transform: translate3d(3%, 2%, 0) scale(1.08)
+      }
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(90% 80% at 50% 40%, transparent 40%, rgba(3, 10, 8, .75) 100%), linear-gradient(to top, rgba(3, 10, 8, .6), transparent 45%)
+    }
+
+    #dust {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none
+    }
+
+    /* header */
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      flex-wrap: wrap
+    }
+
+    h1 {
+      font-family: "Reem Kufi", serif;
+      font-weight: 700;
+      font-size: clamp(3.4rem, 9vw, 7.5rem);
+      line-height: 1.05;
+      background: linear-gradient(100deg, var(--cream) 0%, var(--gold-hi) 40%, var(--cream) 60%, var(--gold-hi) 100%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: sheen 7s ease-in-out 1.6s infinite
+    }
+
+    h1 span {
+      display: block
+    }
+
+    @keyframes sheen {
+
+      0%,
+      100% {
+        background-position: 100% 0
+      }
+
+      50% {
+        background-position: 0 0
+      }
+    }
+
+    .lead {
+      max-width: 34ch;
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      line-height: 1.9;
+      color: var(--muted);
+      padding-inline-start: 18px;
+      border-inline-start: 2px solid var(--gold)
+    }
+
+    /* cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px
+    }
+
+    .card {
+      position: relative;
+      padding: 92px 24px 26px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--card);
+      backdrop-filter: blur(10px) saturate(1.2);
+      -webkit-backdrop-filter: blur(10px) saturate(1.2);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .35s;
+      will-change: transform
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(241, 215, 150, .22), transparent 70%);
+      opacity: 0;
+      transition: opacity .3s;
+      pointer-events: none
+    }
+
+    .card:hover {
+      border-color: rgba(241, 215, 150, .7)
+    }
+
+    .card:hover::before {
+      opacity: 1
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform .5s ease
+    }
+
+    .card:hover::after {
+      transform: scaleX(1)
+    }
+
+    .num {
+      position: absolute;
+      top: 22px;
+      inset-inline-start: 24px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: "Reem Kufi", sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--gold-hi);
+      border: 1px solid var(--gold);
+      background: rgba(6, 19, 15, .7);
+      transition: background .35s, color .35s, transform .5s
+    }
+
+    .num::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 1px dashed rgba(211, 163, 90, .45);
+      animation: spin 24s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .card:hover .num {
+      background: var(--gold);
+      color: var(--ink);
+      transform: scale(1.08)
+    }
+
+    .num svg {
+      width: 26px;
+      height: 26px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .card h2 {
+      font-family: "Reem Kufi", sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      color: var(--cream)
+    }
+
+    .card p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--muted)
+    }
+
+    /* one orchestrated entrance */
+    .in {
+      opacity: 0;
+      transform: translateY(26px);
+      filter: blur(6px)
+    }
+
+    .go .in {
+      animation: rise .9s cubic-bezier(.2, .8, .2, 1) forwards;
+      animation-delay: calc(var(--i, 0)*.14s)
+    }
+
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: none;
+        filter: none
+      }
+    }
+
+    @media (max-width:980px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media (max-width:560px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .head {
+        align-items: flex-start
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+
+      .in {
+        opacity: 1;
+        transform: none;
+        filter: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="hero" id="hero">
+    <!-- marble veins: procedural noise, thresholded into thin gold lines -->
+    <svg class="marble a" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <filter id="v1" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".0038 .0075" numOctaves="4" seed="7" />
+        <feColorMatrix values="0 0 0 0 .83  0 0 0 0 .64  0 0 0 0 .35  1 0 0 0 0" />
+        <feComponentTransfer>
+          <feFuncA type="table" tableValues="0 0 0 0 .1 1 .1 0 0 0 0" />
+        </feComponentTransfer>
+      </filter>
+      <rect width="1000" height="700" filter="url(#v1)" />
+    </svg>
+    <svg class="marble b" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <filter id="v2" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".006 .012" numOctaves="3" seed="21" />
+        <feColorMatrix values="0 0 0 0 .3  0 0 0 0 .75  0 0 0 0 .6  0 1 0 0 0" />
+        <feComponentTransfer>
+          <feFuncA type="table" tableValues="0 0 .05 .35 .8 .35 .05 0 0" />
+        </feComponentTransfer>
+      </filter>
+      <rect width="1000" height="700" filter="url(#v2)" />
+    </svg>
+    <div class="vignette"></div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+
+    <header class="head">
+      <h1 class="in" style="--i:0"><span>ماذا</span><span>أقدّم</span></h1>
+      <p class="lead in" style="--i:1">أربع طرق لعرض العقار بشكل أفضل، من صورة واحدة إلى مجموعة كاملة من صور الإعلان.
+      </p>
+    </header>
+
+    <div class="grid">
+      <article class="card in" style="--i:2">
+        <div class="num"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3" />
+            <path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z" />
+            <path d="M6 18v2M18 18v2" />
+          </svg></div>
+        <h2>التأثيث الافتراضي</h2>
+        <p>إضافة أثاث وديكور إلى الغرف الفارغة بمقاييس وإضاءة تتوافق مع الصورة.</p>
+      </article>
+      <article class="card in" style="--i:3">
+        <div class="num"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 4h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" />
+            <path d="M18 6.5h2v5H11v3" />
+            <path d="M9.5 14.5h3v6h-3z" />
+          </svg></div>
+        <h2>إعادة التصميم الداخلي</h2>
+        <p>استبدال الأثاث والتشطيبات القديمة بأسلوب جديد مع الحفاظ على البنية المعمارية.</p>
+      </article>
+      <article class="card in" style="--i:4">
+        <div class="num"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 8h3l2-2.5h6L17 8h3v11H4z" />
+            <circle cx="12" cy="13" r="3.5" />
+          </svg></div>
+        <h2>صور الإعلانات</h2>
+        <p>مجموعات صور جاهزة لمواقع العقارات ووسائل التواصل والكتيبات.</p>
+      </article>
+      <article class="card in" style="--i:5">
+        <div class="num"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3 3 7.5l9 4.5 9-4.5z" />
+            <path d="M3 12l9 4.5 9-4.5" />
+            <path d="M3 16.5l9 4.5 9-4.5" />
+          </svg></div>
+        <h2>خيارات الأسلوب</h2>
+        <p>اعرض الغرفة نفسها بطابعين أو ثلاثة ليرى المشترون إمكاناتها.</p>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var hero = document.getElementById('hero');
+      requestAnimationFrame(function () { hero.classList.add('go') });
+
+      // cursor-following gold light + subtle tilt on cards
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('.card').forEach(function (c) {
+        c.addEventListener('pointermove', function (e) {
+          var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+          c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
+          if (!still) { c.style.transform = 'perspective(800px) rotateX(' + ((y / r.height - .5) * -6) + 'deg) rotateY(' + ((x / r.width - .5) * 6) + 'deg) translateY(-6px)' }
+        });
+        c.addEventListener('pointerleave', function () { c.style.transform = '' });
+      });
+
+      // drifting gold dust
+      var cv = document.getElementById('dust'), cx = cv.getContext('2d'), W, H, P = [];
+      function size() { W = cv.width = hero.clientWidth; H = cv.height = hero.clientHeight }
+      size(); addEventListener('resize', size);
+      for (var i = 0; i < 36; i++)P.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + .4, s: Math.random() * .00015 + .00005, p: Math.random() * 6.28 });
+      function tick(t) {
+        cx.clearRect(0, 0, W, H);
+        P.forEach(function (d) {
+          d.y -= d.s * 16; if (d.y < -.02) { d.y = 1.02; d.x = Math.random() }
+          var a = .25 + .55 * Math.abs(Math.sin(t * .0012 + d.p));
+          cx.beginPath(); cx.arc(d.x * W + Math.sin(t * .0004 + d.p) * 14, d.y * H, d.r, 0, 6.283);
+          cx.fillStyle = 'rgba(241,215,150,' + a + ')'; cx.fill();
+        });
+        if (!still) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+
+</html>

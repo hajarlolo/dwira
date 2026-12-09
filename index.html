@@ -10,11 +10,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;800&family=Poppins:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Lalezar&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
-  <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/01-base.css">
+  <link rel="stylesheet" href="css/02-components.css">
+  <link rel="stylesheet" href="css/03-sections.css">
+  <link rel="stylesheet" href="css/04-services-animation.css">
+  <link rel="stylesheet" href="css/05-responsive.css">
 
 </head>
 
@@ -58,35 +62,87 @@
       </div>
     </div>
 
+
     <section class="services" id="services">
+
+      <div class="services-vignette" aria-hidden="true"></div>
+      <canvas id="services-dust" aria-hidden="true"></canvas>
+
       <div class="wrap">
-        <div class="head">
-          <h2 data-i18n="svc.title">What I
-            do</h2>
-          <p data-i18n="svc.lead">Four ways to present a property better, from a single photo to a full set of listing
-            images.</p>
-        </div>
-        <div class="four">
-          <div class="svc">
-            <div class="num">01</div>
+
+        <header class="head services-head">
+          <h2 data-i18n="svc.title">What I do</h2>
+          <p class="services-lead services-in" style="--i:1" data-i18n="svc.lead">
+            Four ways to present a property better, from a single photo
+            to a full set of listing images.
+          </p>
+        </header>
+
+        <div class="four services-grid">
+
+          <!-- Service 01 -->
+          <article class="svc services-card services-in" style="--i:2">
+            <div class="num">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3" />
+                <path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z" />
+                <path d="M6 18v2M18 18v2" />
+              </svg>
+            </div>
             <h3 data-i18n="svc1.t">Virtual staging</h3>
-            <p data-i18n="svc1.d">Furniture and decor added to empty rooms, sized and lit to match the photo.</p>
-          </div>
-          <div class="svc">
-            <div class="num">02</div>
+            <p data-i18n="svc1.d">
+              Furniture and decor added to empty rooms,
+              sized and lit to match the photo.
+            </p>
+          </article>
+
+          <!-- Service 02 -->
+          <article class="svc services-card services-in" style="--i:3">
+            <div class="num">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 4h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" />
+                <path d="M18 6.5h2v5H11v3" />
+                <path d="M9.5 14.5h3v6h-3z" />
+              </svg>
+            </div>
             <h3 data-i18n="svc2.t">Interior redesign</h3>
-            <p data-i18n="svc2.d">Replace dated furniture and finishes with a new style, keeping the architecture.</p>
-          </div>
-          <div class="svc">
-            <div class="num">03</div>
+            <p data-i18n="svc2.d">
+              Replace dated furniture and finishes with a new style,
+              keeping the architecture.
+            </p>
+          </article>
+
+          <!-- Service 03 -->
+          <article class="svc services-card services-in" style="--i:4">
+            <div class="num">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 8h3l2-2.5h6L17 8h3v11H4z" />
+                <circle cx="12" cy="13" r="3.5" />
+              </svg>
+            </div>
             <h3 data-i18n="svc3.t">Listing visuals</h3>
-            <p data-i18n="svc3.d">Image sets prepared for property portals, social media and brochures.</p>
-          </div>
-          <div class="svc">
-            <div class="num">04</div>
+            <p data-i18n="svc3.d">
+              Image sets prepared for property portals,
+              social media and brochures.
+            </p>
+          </article>
+
+          <!-- Service 04 -->
+          <article class="svc services-card services-in" style="--i:5">
+            <div class="num">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3 3 7.5l9 4.5 9-4.5z" />
+                <path d="M3 12l9 4.5 9-4.5" />
+                <path d="M3 16.5l9 4.5 9-4.5" />
+              </svg>
+            </div>
             <h3 data-i18n="svc4.t">Style options</h3>
-            <p data-i18n="svc4.d">Show the same room in two or three styles so buyers see its range.</p>
-          </div>
+            <p data-i18n="svc4.d">
+              Show the same room in two or three styles
+              so buyers see its range.
+            </p>
+          </article>
+
         </div>
       </div>
     </section>
@@ -115,14 +171,8 @@
         <div class="grid" id="gallery-grid">
           <!-- JavaScript generates project cards here -->
         </div>
-
-        <p class="note" data-i18n="work.note">
-          Explore real empty rooms transformed through virtual staging.
-        </p>
       </div>
     </section>
-
-
 
     <section class="band" id="process">
       <div class="wrap">
@@ -179,13 +229,14 @@
           </div>
         </div>
       </div>
+      <footer class="wrap">
+        <span data-i18n="footer.1">DWIIRA is a placeholder name.</span>
+        <span data-i18n="footer.2">Portfolio images are concept demonstrations.</span>
+      </footer>
     </section>
   </main>
 
-  <footer class="wrap">
-    <span data-i18n="footer.1">DWIIRA is a placeholder name.</span>
-    <span data-i18n="footer.2">Portfolio images are concept demonstrations.</span>
-  </footer>
+
   <script src="js/main.js"></script>
   <script src="js/gallery.js"></script>
   <script src="js/slider.js"></script>

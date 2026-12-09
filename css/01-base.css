@@ -1,0 +1,108 @@
+/* DWIIRA — foundations, palette, reset and typography */
+:root {
+  --cream: #F3EBDD;
+  --paper: #D2B990;
+  --olive: #686B4E;
+  --olive-d: #53563D;
+  --ink: #45372F;
+  --brown: #A75F43;
+  --terracotta: #A75F43;
+  --sand: #D2B990;
+  --walnut: #45372F;
+  --linen: #F3EBDD;
+  --muted: #75695D;
+
+  /* Compatibility aliases used by the existing theme rules */
+  --caramel: var(--terracotta);
+  --forest: var(--olive);
+  --mint: var(--paper);
+  --bg: var(--cream);
+  --text: var(--ink);
+  --accent: var(--terracotta);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: .92;
+  letter-spacing: .2px;
+}
+
+h1,
+h2 {
+  white-space: pre-line;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+
+section {
+  padding: 84px 0;
+}
+
+/* EN and FR intentionally share the same Latin typography.
+   Arabic body copy uses Poppins; Arabic headlines use Reem Kufi. */
+html[lang="en"] body,
+html[lang="fr"] body {
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+/* Arabic typography */
+html[lang="ar"] body {
+  font-family: "Tajawal", sans-serif;
+  letter-spacing: 0;
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] .services .services-head h2,
+html[lang="ar"] .services .services-card h3 {
+  font-family: "Reem Kufi", sans-serif;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+html[lang="ar"] * {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="ar"] .logo {
+  font-family: "Reem Kufi", sans-serif;
+}

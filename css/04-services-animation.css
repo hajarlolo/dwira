@@ -1,0 +1,409 @@
+/* =========================================
+   DWIIRA — ANIMATED SERVICES SECTION
+========================================= */
+
+.services {
+  /* Local design palette */
+  --svc-cream: #F3EBDD;
+  --svc-terracotta: #A75F43;
+  --svc-olive: #686B4E;
+  --svc-brown: #45372F;
+  --svc-gold: #7E633A;
+  padding: clamp(35px, 4vw, 55px) clamp(20px, 6vw, 90px);
+  min-height: auto;
+  align-content: start;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: block;
+
+
+}
+
+/* Overlay */
+.services::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+}
+
+/* Marble layers */
+.services .services-marble {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+
+  width: 124%;
+  height: 124%;
+
+  opacity: .7;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.services .marble-a {
+  animation: services-drift 38s ease-in-out infinite alternate;
+}
+
+.services .marble-b {
+  opacity: .4;
+  animation: services-drift 52s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes services-drift {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.08);
+  }
+}
+
+/* Vignette */
+.services .services-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Floating dust */
+#services-dust {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+/* Content */
+.services>.wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-block: 0;
+  margin-block: 0;
+}
+
+/* Header */
+
+.services .services-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.services .services-head h2 {
+  max-width: 650px;
+  margin: 0;
+
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(2.8rem, 7vw, 5.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+
+  color: var(--svc-cream);
+
+  background: linear-gradient(100deg,
+      var(--svc-cream),
+      var(--svc-gold),
+      var(--svc-cream));
+
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: services-sheen 8s ease-in-out infinite;
+}
+
+@keyframes services-sheen {
+
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+
+  50% {
+    background-position: 0 0;
+  }
+}
+
+.services .services-lead {
+  max-width: 420px;
+  margin: 0;
+
+  padding-inline-start: 18px;
+  border-inline-start: 2px solid var(--svc-gold);
+
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.9;
+  color: rgba(243, 235, 221, .85);
+}
+
+/* Grid */
+.services .services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 0;
+
+}
+
+
+
+/* Cards */
+.services .services-card {
+  position: relative;
+  min-width: 0;
+  min-height: 270px;
+
+  padding: 100px 25px 30px;
+
+  border: 1px solid rgba(210, 185, 144, .28);
+  border-radius: 8px;
+
+  background: rgba(45, 37, 30, .58);
+
+  backdrop-filter: blur(10px) saturate(1.15);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+
+  overflow: hidden;
+  transform-style: preserve-3d;
+
+  transition:
+    transform .35s cubic-bezier(.2, .8, .2, 1),
+    border-color .35s,
+    background .35s;
+
+  will-change: transform;
+}
+
+/* Cursor-following light */
+.services .services-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%),
+      rgba(210, 201, 144, 0.2),
+      transparent 70%);
+
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+
+.services .services-card:hover {
+  border-color: rgba(210, 185, 144, .75);
+  background: rgba(69, 55, 47, .72);
+}
+
+.services .services-card:hover::before {
+  opacity: 1;
+}
+
+/* Bottom gold line */
+.services .services-card::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+
+  height: 3px;
+
+  background: linear-gradient(90deg,
+      transparent,
+      var(--svc-gold),
+      transparent);
+
+  transform: scaleX(0);
+  transition: transform .5s ease;
+}
+
+.services .services-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* Icon circles */
+.services .services-card .num {
+  position: absolute;
+  top: 24px;
+  inset-inline-start: 25px;
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+
+  color: var(--svc-gold);
+  border: 1px solid var(--svc-gold);
+  background: rgba(69, 55, 47, .75);
+
+  font-size: 1.2rem;
+
+  transition:
+    background .35s,
+    color .35s,
+    transform .5s;
+}
+
+.services .services-card .num::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+
+  border-radius: 50%;
+  border: 1px dashed rgba(210, 185, 144, .55);
+
+  animation: services-spin 24s linear infinite;
+}
+
+@keyframes services-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.services .services-card:hover .num {
+  background: var(--svc-gold);
+  color: var(--svc-brown);
+  transform: scale(1.08);
+}
+
+.services .services-card .num svg {
+  width: 26px;
+  height: 26px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Card text */
+.services .services-card h3 {
+  position: relative;
+  margin: 0 0 12px;
+
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.5;
+
+  color: var(--svc-cream);
+}
+
+.services .services-card p {
+  position: relative;
+  margin: 0;
+
+  font-size: .98rem;
+  line-height: 1.85;
+
+  color: rgba(243, 235, 221, .78);
+}
+
+/* Entrance animations */
+.services .services-in {
+  opacity: 0;
+  transform: translateY(26px);
+  filter: blur(6px);
+}
+
+.services.go .services-in {
+  animation: services-rise .9s cubic-bezier(.2, .8, .2, 1) forwards;
+  animation-delay: calc(var(--i, 0) * .14s);
+}
+
+@keyframes services-rise {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Tablet */
+@media (max-width: 980px) {
+  .services .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .services {
+    padding: 65px 20px;
+    gap: 35px;
+  }
+
+  .services .services-head {
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 35px;
+  }
+
+  .services .services-head h2 {
+    font-size: clamp(2.5rem, 11vw, 4rem);
+  }
+
+  .services .services-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .services .services-card {
+    min-height: 230px;
+    padding: 95px 23px 25px;
+  }
+}
+
+/* Arabic layout */
+html[dir="rtl"] .services .services-head {
+  direction: rtl;
+}
+
+html[dir="rtl"] .services .services-lead {
+  text-align: right;
+}
+
+html[lang="ar"] .services .services-head h2,
+html[lang="ar"] .services .services-card h3 {
+  font-family: "Reem Kufi", sans-serif;
+  line-height: 1.6;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .services *,
+  .services *::before,
+  .services *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .services .services-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+

@@ -1,43 +1,91 @@
 window.I18N = window.I18N || {};
 window.I18N.en = {
-  "meta.title": "DWIIRA Virtual Staging Studio",
-  "nav.work": "Work", "nav.services": "Services", "nav.process": "Process", "nav.about": "About", "nav.quote": "Get a quote",
+  "meta.title": "DWIIRA | Virtual Staging Studio",
+
+  "nav.work": "Our Work",
+  "nav.services": "Services",
+  "nav.process": "Our Process",
+  "nav.about": "About Us",
+  "nav.quote": "Get a Quote",
+
   "lang.aria": "Language",
-  "hero.tag1": "Virtual staging", "hero.tag2": "Interior redesign", "hero.tag3": "Marketing visuals",
+
+  "hero.tag1": "Virtual staging",
+  "hero.tag2": "Interior redesign",
+  "hero.tag3": "Marketing visuals",
+
   "hero.title": "Empty\nrooms.\nFull\nstories.",
-  "hero.text": "We turn empty property photos into furnished, photorealistic rooms that help buyers picture their future home.",
-  "hero.cta1": "See the work", "hero.cta2": "Send your photos",
-  "hero.alt": "Cozy modern green home office design",
-  "svc.title": "What I\ndo",
-  "svc.lead": "Four ways to present a property better, from a single photo to a full set of listing images.",
-  "svc1.t": "Virtual staging", "svc1.d": "Furniture and decor added to empty rooms, sized and lit to match the photo.",
-  "svc2.t": "Interior redesign", "svc2.d": "Replace dated furniture and finishes with a new style, keeping the architecture.",
-  "svc3.t": "Listing visuals", "svc3.d": "Image sets prepared for property portals, social media and brochures.",
-  "svc4.t": "Style options", "svc4.d": "Show the same room in two or three styles so buyers see its range.",
+  "hero.text": "We transform photos of empty properties into beautifully furnished, photorealistic spaces that help buyers picture their future home.",
+  "hero.cta1": "Explore our work",
+  "hero.cta2": "Send us your photos",
+  "hero.alt": "A cozy, modern green home office design",
+
+  "svc.title": "What we\noffer",
+  "svc.lead": "Four ways to present your property at its best, from a single photo to a complete set of marketing visuals.",
+
+  "svc1.t": "Virtual staging",
+  "svc1.d": "We add furniture and decor to empty rooms, carefully matching the original photo's proportions, perspective and lighting.",
+
+  "svc2.t": "Interior redesign",
+  "svc2.d": "We replace outdated furniture and finishes with a fresh new style while preserving the property's original architecture.",
+
+  "svc3.t": "Property marketing visuals",
+  "svc3.d": "We create image collections ready for property portals, social media and marketing brochures.",
+
+  "svc4.t": "Style variations",
+  "svc4.d": "We showcase the same room in two or three different styles, helping buyers discover its full potential.",
+
   "work.title": "Selected\nwork",
-  "work.lead": "Every pair uses the same original photograph. Only furniture and decor are added.",
+  "work.lead": "Every before-and-after pair uses the same original photograph. We only add furniture and decor, keeping the space's original features intact.",
+
   "filter.aria": "Filter projects by room",
-  "filter.all": "All", "filter.living": "Living rooms", "filter.bedroom": "Bedrooms", "filter.studio": "Studios",
-  "card1.t": "Scandinavian living room", "card2.t": "Calm modern bedroom", "card3.t": "Small studio",
-  "room.living": "Living room", "room.bedroom": "Bedroom", "room.studio": "Studio", "tag.concept": "Concept",
-  "work.note": "Preview only. These illustrated rooms stand in for your real before and after photographs.",
+  "filter.all": "All",
+  "filter.living": "Living rooms",
+  "filter.bedroom": "Bedrooms",
+  "filter.studio": "Studios",
+
+  "card1.t": "Scandinavian living room",
+  "card2.t": "Calm modern bedroom",
+  "card3.t": "Small studio",
+
+  "room.living": "Living room",
+  "room.bedroom": "Bedroom",
+  "room.studio": "Studio",
+  "tag.concept": "Concept",
+
+  "work.note": "Preview only. These illustrative rooms are placeholders for real before-and-after project images.",
+
   "proc.title": "How it\nworks",
-  "proc.lead": "Send me photos of the empty rooms and I return staged images, usually within a few days.",
-  "step1": "Send photos", "step2": "Choose style", "step3": "I stage", "step4": "Delivery",
-  "stepd1": "Share clear, well-lit photos of each room by WhatsApp or email.",
-  "stepd2": "Pick from modern, Scandinavian, minimalist, luxury or Moroccan.",
-  "stepd3": "I add furniture and decor, then check the result against the original.",
-  "stepd4": "You receive high-resolution images marked as virtually staged.",
-  "about.alt": "Brand photo",
-  "about.title": "About\nme",
-  "about.p1": "I'm a virtual staging artist based in Casablanca. I help agents and owners present empty properties so buyers can see how the space can be lived in.",
-  "about.p2": "Every image keeps the room's real walls, windows and proportions. Only the furnishings are new.",
-  "about.t1": "Detail-oriented", "about.t2": "Fast turnaround", "about.t3": "Honest labelling",
-  "contact.title": "Get\nin touch",
-  "contact.lead": "Have an empty property? Send one room photo and I'll stage a free sample.",
+  "proc.lead": "Send us photos of your empty rooms, and we'll return beautifully staged images, usually within a few days.",
+
+  "step1": "Send your photos",
+  "step2": "Choose your style",
+  "step3": "We stage your space",
+  "step4": "Receive your images",
+
+  "stepd1": "Share clear, well-lit photos of each room with us via WhatsApp or email.",
+  "stepd2": "Choose from modern, Scandinavian, minimalist, luxury or Moroccan styles.",
+  "stepd3": "We add the furniture and decor, then carefully compare the result with the original photo.",
+  "stepd4": "Receive high-resolution images, clearly labelled as virtually staged.",
+
+  "about.alt": "DWIIRA brand image",
+  "about.title": "About\nus",
+  "about.p1": "We are a virtual staging studio based in Casablanca. We help real estate agents and property owners showcase empty spaces in a way that lets buyers imagine themselves living there.",
+  "about.p2": "We preserve each room's original walls, windows and proportions. Only the furniture and decor are transformed.",
+  "about.t1": "Attention to detail",
+  "about.t2": "Fast turnaround",
+  "about.t3": "Transparent labelling",
+
+  "contact.title": "Get in\ntouch",
+  "contact.lead": "Have an empty property? Send us a photo of just one room, and we'll create a free virtual staging sample for you.",
+
   "contact.email": "Email",
-  "footer.1": "DWIIRA is a placeholder name.", "footer.2": "Portfolio images are concept demonstrations.",
-  "slider.before": "BEFORE", "slider.after": "AFTER",
-  "slider.aria": "Compare empty room with virtually staged room",
-  "slider.visible": "{n}% staged image visible"
+
+  "footer.1": "DWIIRA is our studio name.",
+  "footer.2": "Portfolio images are illustrative concept demonstrations.",
+
+  "slider.before": "BEFORE",
+  "slider.after": "AFTER",
+  "slider.aria": "Compare the empty room with its virtually staged version",
+  "slider.visible": "{n}% of the staged image visible"
 };

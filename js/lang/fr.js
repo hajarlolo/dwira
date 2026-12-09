@@ -1,43 +1,93 @@
+
 window.I18N = window.I18N || {};
 window.I18N.fr = {
-  "meta.title": "DWIIRA Studio de home staging virtuel",
-  "nav.work": "Réalisations", "nav.services": "Services", "nav.process": "Méthode", "nav.about": "À propos", "nav.quote": "Demander un devis",
+  "meta.title": "DWIIRA | Studio de home staging virtuel",
+
+  "nav.work": "Réalisations",
+  "nav.services": "Nos services",
+  "nav.process": "Notre méthode",
+  "nav.about": "À propos",
+  "nav.quote": "Demander un devis",
+
   "lang.aria": "Langue",
-  "hero.tag1": "Home staging virtuel", "hero.tag2": "Redesign d'intérieur", "hero.tag3": "Visuels marketing",
-  "hero.title": "Pièces\nvides.\nHistoires\npleines.",
-  "hero.text": "Nous transformons vos photos de biens vides en pièces meublées et photoréalistes qui aident les acheteurs à se projeter.",
-  "hero.cta1": "Voir les réalisations", "hero.cta2": "Envoyer vos photos",
-  "hero.alt": "Bureau à domicile moderne, cosy et vert",
-  "svc.title": "Ce que\nje fais",
-  "svc.lead": "Quatre façons de mieux présenter un bien, d'une seule photo à un jeu complet d'images d'annonce.",
-  "svc1.t": "Staging virtuel", "svc1.d": "Meubles et décoration ajoutés aux pièces vides, à l'échelle et avec la lumière de la photo.",
-  "svc2.t": "Redesign d'intérieur", "svc2.d": "Remplacez meubles et finitions datés par un nouveau style, en gardant l'architecture.",
-  "svc3.t": "Visuels d'annonce", "svc3.d": "Jeux d'images prêts pour les portails immobiliers, les réseaux sociaux et les brochures.",
-  "svc4.t": "Choix de styles", "svc4.d": "Présentez la même pièce en deux ou trois styles pour montrer son potentiel.",
-  "work.title": "Réalisations\nchoisies",
-  "work.lead": "Chaque paire part de la même photo d'origine. Seuls le mobilier et la décoration sont ajoutés.",
-  "filter.aria": "Filtrer les projets par pièce",
-  "filter.all": "Tous", "filter.living": "Salons", "filter.bedroom": "Chambres", "filter.studio": "Studios",
-  "card1.t": "Salon scandinave", "card2.t": "Chambre moderne et calme", "card3.t": "Petit studio",
-  "room.living": "Salon", "room.bedroom": "Chambre", "room.studio": "Studio", "tag.concept": "Concept",
-  "work.note": "Aperçu uniquement. Ces pièces illustrées remplacent vos vraies photos avant et après.",
+
+  "hero.tag1": "Home staging virtuel",
+  "hero.tag2": "Réaménagement intérieur",
+  "hero.tag3": "Visuels marketing",
+
+  "hero.title": "Pièces\nvides.\nHistoires\ncomplètes.",
+  "hero.text": "Nous transformons les photos de biens immobiliers vides en espaces meublés photoréalistes, pour aider les acheteurs à se projeter dans leur futur chez-soi.",
+  "hero.cta1": "Découvrir nos réalisations",
+  "hero.cta2": "Envoyez-nous vos photos",
+  "hero.alt": "Bureau à domicile moderne, chaleureux et décoré dans des tons verts",
+
+  "svc.title": "Ce que\nnous proposons",
+  "svc.lead": "Quatre façons de valoriser un bien immobilier, d'une simple photo à une série complète de visuels destinés à sa commercialisation.",
+
+  "svc1.t": "Home staging virtuel",
+  "svc1.d": "Nous ajoutons du mobilier et des éléments décoratifs aux pièces vides, en respectant les proportions, la perspective et la luminosité de la photo d'origine.",
+
+  "svc2.t": "Réaménagement intérieur",
+  "svc2.d": "Nous renouvelons le mobilier et les finitions vieillissants en adoptant un nouveau style, tout en préservant l'architecture du lieu.",
+
+  "svc3.t": "Visuels immobiliers",
+  "svc3.d": "Nous créons des séries d'images adaptées aux portails immobiliers, aux réseaux sociaux et aux brochures commerciales.",
+
+  "svc4.t": "Variations de styles",
+  "svc4.d": "Nous présentons une même pièce dans deux ou trois styles différents afin d'aider les acheteurs à en découvrir tout le potentiel.",
+
+  "work.title": "Quelques-unes de\nnos réalisations",
+  "work.lead": "Chaque comparaison utilise la même photographie d'origine. Seuls le mobilier et la décoration sont ajoutés, tout en préservant les caractéristiques du lieu.",
+
+  "filter.aria": "Filtrer les projets par type de pièce",
+  "filter.all": "Tout",
+  "filter.living": "Salons",
+  "filter.bedroom": "Chambres",
+  "filter.studio": "Studios",
+
+  "card1.t": "Salon de style scandinave",
+  "card2.t": "Chambre moderne et apaisante",
+  "card3.t": "Petit studio",
+
+  "room.living": "Salon",
+  "room.bedroom": "Chambre",
+  "room.studio": "Studio",
+  "tag.concept": "Concept",
+
+  "work.note": "Aperçu uniquement. Ces espaces illustratifs sont des exemples de concept et ne constituent pas encore des photos réelles de projets avant et après transformation.",
+
   "proc.title": "Comment\nça marche",
-  "proc.lead": "Envoyez-moi les photos des pièces vides et je vous renvoie les images meublées, généralement en quelques jours.",
-  "step1": "Envoi des photos", "step2": "Choix du style", "step3": "Je meuble", "step4": "Livraison",
-  "stepd1": "Partagez des photos nettes et bien éclairées de chaque pièce par WhatsApp ou e-mail.",
-  "stepd2": "Choisissez entre moderne, scandinave, minimaliste, luxe ou marocain.",
-  "stepd3": "J'ajoute mobilier et décoration, puis je compare le résultat à l'original.",
-  "stepd4": "Vous recevez des images haute résolution indiquées comme mises en scène virtuellement.",
-  "about.alt": "Photo de la marque",
-  "about.title": "À propos\nde moi",
-  "about.p1": "Je suis artiste de staging virtuel à Casablanca. J'aide agents et propriétaires à présenter des biens vides pour que les acheteurs voient comment vivre dans l'espace.",
-  "about.p2": "Chaque image conserve les vrais murs, fenêtres et proportions de la pièce. Seul l'ameublement est nouveau.",
-  "about.t1": "Souci du détail", "about.t2": "Livraison rapide", "about.t3": "Transparence",
-  "contact.title": "Contactez-\nmoi",
-  "contact.lead": "Vous avez un bien vide ? Envoyez-moi une photo d'une pièce et je réalise un échantillon gratuit.",
+  "proc.lead": "Envoyez-nous les photos de vos pièces vides et nous vous retournerons des images aménagées, généralement sous quelques jours.",
+
+  "step1": "Envoi des photos",
+  "step2": "Choix du style",
+  "step3": "Aménagement virtuel",
+  "step4": "Livraison des images",
+
+  "stepd1": "Partagez avec nous des photos nettes et bien éclairées de chaque pièce via WhatsApp ou par e-mail.",
+  "stepd2": "Choisissez parmi nos styles : contemporain, scandinave, minimaliste, luxueux ou marocain.",
+  "stepd3": "Nous ajoutons le mobilier et la décoration, puis vérifions le résultat en le comparant à la photo d'origine.",
+  "stepd4": "Vous recevez des images haute résolution, clairement identifiées comme étant des aménagements virtuels.",
+
+  "about.alt": "Visuel de la marque DWIIRA",
+  "about.title": "À propos\nde nous",
+  "about.p1": "Nous sommes un studio spécialisé dans le home staging virtuel, basé à Casablanca. Nous accompagnons les agents immobiliers et les propriétaires dans la valorisation de leurs biens vides, afin de permettre aux acheteurs de mieux se projeter dans les espaces.",
+  "about.p2": "Nous préservons les murs, les fenêtres et les proportions réelles de chaque pièce. Seuls le mobilier et la décoration sont transformés.",
+
+  "about.t1": "Souci du détail",
+  "about.t2": "Délais rapides",
+  "about.t3": "Transparence des visuels",
+
+  "contact.title": "Parlons\nde votre projet",
+  "contact.lead": "Vous avez un bien immobilier vide ? Envoyez-nous une photo d'une seule pièce et nous réaliserons gratuitement un premier exemple d'aménagement virtuel.",
+
   "contact.email": "E-mail",
-  "footer.1": "DWIIRA est un nom provisoire.", "footer.2": "Les images du portfolio sont des démonstrations de concept.",
-  "slider.before": "AVANT", "slider.after": "APRÈS",
-  "slider.aria": "Comparer la pièce vide et la pièce mise en scène virtuellement",
-  "slider.visible": "{n} % de l'image meublée visible"
+
+  "footer.1": "DWIIRA, votre studio de home staging virtuel.",
+  "footer.2": "Les images présentées dans notre portfolio sont des démonstrations de concepts.",
+
+  "slider.before": "AVANT",
+  "slider.after": "APRÈS",
+  "slider.aria": "Comparer la pièce vide avec sa version aménagée virtuellement",
+  "slider.visible": "{n} % de l'image aménagée visible"
 };
