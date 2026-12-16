@@ -2,62 +2,94 @@
 
 html:has(dialog[open]) { overflow: hidden; }
 
+/* ---------- Dialog shell ---------- */
 .mail-dialog {
-  width: min(520px, calc(100% - 32px));
-  max-height: calc(100dvh - 32px);
+  /* 01-base.css resets `* { margin: 0 }`, which removes the dialog's
+     built-in `margin: auto` centering. Restore it here. */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+
+  width: min(480px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
   padding: 0;
-  border: 1px solid rgba(69, 55, 47, .18);
-  border-radius: 20px;
+  border: 1px solid rgba(210, 185, 144, .55);
+  border-radius: 22px;
   background: var(--cream);
   color: var(--ink);
-  box-shadow: 0 30px 70px -20px rgba(36, 27, 22, .55);
+  box-shadow: 0 40px 90px -25px rgba(36, 27, 22, .65);
   overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(69, 55, 47, .35) transparent;
 }
 
 .mail-dialog::backdrop {
-  background: rgba(36, 27, 22, .62);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  background: rgba(36, 27, 22, .66);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mail-dialog[open] { animation: mail-in .28s cubic-bezier(.2, .8, .2, 1); }
+  .mail-dialog[open]::backdrop { animation: mail-fade .28s ease; }
+}
+@keyframes mail-in {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes mail-fade { from { opacity: 0; } to { opacity: 1; } }
 
 .mail-box {
   position: relative;
-  padding: 32px 28px 26px;
+  padding: 30px 26px 24px;
 }
 
+/* ---------- Header ---------- */
 .mail-close {
   position: absolute;
   top: 14px;
   inset-inline-end: 14px;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 1.5px solid var(--olive);
+  border: 1.5px solid rgba(104, 107, 78, .6);
   background: transparent;
   color: var(--olive);
-  font-size: 20px;
+  font-size: 19px;
   line-height: 1;
   cursor: pointer;
   display: grid;
   place-items: center;
+  transition: background .2s, color .2s;
 }
 .mail-close:hover { background: var(--olive); color: var(--cream); }
 
 .mail-dialog h2 {
-  font-size: clamp(34px, 6vw, 46px);
+  font-size: clamp(30px, 6vw, 38px);
   line-height: 1;
-  margin-bottom: 10px;
-  padding-inline-end: 44px;
+  margin-bottom: 8px;
+  padding-inline-end: 46px;
 }
-html[lang="ar"] .mail-dialog h2 { line-height: 1.35; }
+html[lang="ar"] .mail-dialog h2 {
+  font-family: "Reem Kufi", sans-serif;
+  font-weight: 500;
+  line-height: 1.4;
+}
 
-.mail-lead { color: var(--muted); margin-bottom: 20px; }
+.mail-lead {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
 
+/* ---------- Buttons ---------- */
 .mail-dialog .btn,
 .mail-dialog .btn.alt {
   font-family: inherit;
   cursor: pointer;
   text-align: center;
+  padding: 11px 20px;
 }
 
 .mail-copy-btn {
@@ -66,11 +98,18 @@ html[lang="ar"] .mail-dialog h2 { line-height: 1.35; }
   justify-content: center;
   align-items: center;
   gap: 8px;
-}
-.mail-copy-btn.done {
   background: var(--olive);
   border-color: var(--olive);
   color: var(--cream);
+}
+.mail-copy-btn:hover {
+  background: var(--olive-d);
+  border-color: var(--olive-d);
+  color: var(--cream);
+}
+.mail-copy-btn.done {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
 }
 
 .mail-address {
@@ -81,13 +120,15 @@ html[lang="ar"] .mail-dialog h2 { line-height: 1.35; }
   color: var(--muted);
   user-select: all;
   direction: ltr;
+  overflow-wrap: anywhere;
 }
 
+/* ---------- Divider ---------- */
 .mail-sep {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 22px 0 16px;
+  margin: 20px 0 14px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .6px;
@@ -102,7 +143,8 @@ html[lang="ar"] .mail-dialog h2 { line-height: 1.35; }
   background: rgba(69, 55, 47, .2);
 }
 
-.mail-field { display: block; margin-bottom: 14px; }
+/* ---------- Fields ---------- */
+.mail-field { display: block; margin-bottom: 12px; }
 .mail-field > span {
   display: block;
   margin-bottom: 5px;
@@ -117,49 +159,76 @@ html[lang="ar"] .mail-dialog h2 { line-height: 1.35; }
   font: inherit;
   font-size: 14px;
   color: var(--ink);
-  background: #fff;
-  border: 1.5px solid rgba(69, 55, 47, .3);
-  border-radius: 10px;
-  padding: 10px 12px;
+  background: rgba(255, 255, 255, .75);
+  border: 1.5px solid rgba(69, 55, 47, .22);
+  border-radius: 12px;
+  padding: 10px 14px;
+  transition: border-color .2s, background .2s, box-shadow .2s;
 }
-.mail-field textarea { min-height: 160px; resize: vertical; line-height: 1.55; }
+.mail-field input::placeholder { color: rgba(106, 95, 84, .7); }
+.mail-field textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.6;
+}
 .mail-field input:focus,
 .mail-field textarea:focus {
-  outline: 3px solid var(--terracotta);
-  outline-offset: 1px;
+  outline: none;
+  background: #fff;
   border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(154, 83, 56, .18);
 }
 
 /* Fixed recipient: looks like a field, but isn't editable */
 .mail-to {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-  padding: 10px 12px;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
   font-size: 14px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: rgba(104, 107, 78, .14);
-  border: 1.5px solid transparent;
 }
-.mail-to b { font-size: 12px; font-weight: 600; }
+.mail-to b {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--olive-d);
+}
 .mail-to span { direction: ltr; unicode-bidi: isolate; overflow-wrap: anywhere; }
 
+/* ---------- Actions ---------- */
 .mail-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 4px;
+  margin-top: 16px;
 }
 .mail-actions .btn { flex: 1 1 180px; }
 
-.mail-hint { margin-top: 14px; font-size: 12px; color: var(--muted); }
-.mail-status { min-height: 1.2em; margin-top: 8px; font-size: 12px; color: var(--terracotta); }
+.mail-hint {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.mail-status {
+  min-height: 1.2em;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--terracotta);
+}
 
 /* The address under the contact link is plain text, not a mailto link */
 .con .ch a[data-mail-open] { cursor: pointer; }
 
+/* ---------- Phones ---------- */
 @media (max-width: 560px) {
-  .mail-box { padding: 28px 18px 20px; }
+  .mail-dialog { border-radius: 18px; }
+  .mail-box { padding: 26px 18px 18px; }
   .mail-actions .btn { flex-basis: 100%; }
+  /* 16px stops iOS Safari from zooming into the field */
+  .mail-field input,
+  .mail-field textarea { font-size: 16px; }
+  .mail-field textarea { min-height: 120px; }
 }

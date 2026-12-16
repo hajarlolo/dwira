@@ -16,6 +16,11 @@
   var appBtn = dlg.querySelector("[data-mail-app]");
   var gmailBtn = dlg.querySelector("[data-mail-gmail]");
   var copyLabel = copyBtn.querySelector("span");
+  
+  // On phones, mailto opens the mail app with the draft. The Gmail web link loses the prefill.
+  if (window.matchMedia("(pointer: coarse) and (hover: none)").matches) {
+    gmailBtn.style.display = "none";
+  }
 
   var subjectDirty = false, bodyDirty = false, copyTimer = null;
 
@@ -48,7 +53,7 @@
     return {
       mailto: "mailto:" + EMAIL + "?subject=" + s + "&body=" + b,
       gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL) +
-             "&su=" + s + "&body=" + b
+        "&su=" + s + "&body=" + b
     };
   }
 
@@ -68,7 +73,7 @@
     dlg.appendChild(ta);
     ta.select();
     var ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) {}
+    try { ok = document.execCommand("copy"); } catch (e) { }
     dlg.removeChild(ta);
     return ok;
   }
