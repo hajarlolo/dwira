@@ -21,6 +21,7 @@
       document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
     } catch (e) { }
   </script>
+  <link rel="stylesheet" href="https://cloudflare.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -32,6 +33,7 @@
   <link rel="stylesheet" href="css/04-services-animation.css">
   <link rel="stylesheet" href="css/05-responsive.css">
   <link rel="stylesheet" href="css/06-fixes.css">
+  <link rel="stylesheet" href="css/07-mail-dialog.css">
 </head>
 
 <body>
@@ -207,10 +209,9 @@
             <a data-wa href="#"><span class="ic">WA</span><span>WhatsApp<small dir="ltr">+212 7 50 29 24
                   46</small></span></a>
             <!-- <a href="https://instagram.com/lolo.71051/" target="_blank" rel="noopener"><span
-                class="ic">IG</span><span>Instagram<small dir="ltr">@yourhandle</small></span></a> -->
-            <a href="mailto:lotfihajarlotfihajar@gmail.com"><span class="ic">@</span><span><span
-                  data-i18n="contact.email">Email</span><small
-                  dir="ltr">lotfihajarlotfihajar@gmail.com</small></span></a>
+                  class="ic">IG</span><span>Instagram<small dir="ltr">@yourhandle</small></span></a> -->
+            <a href="#contact" data-mail-open><span class="ic">@</span><span><span
+                  data-i18n="contact.email">Email</span><small dir="ltr" data-mail-address></small></span></a>
           </div>
         </div>
       </div>
@@ -222,7 +223,44 @@
   </main>
 
   <a class="wa-float" data-wa href="#" data-i18n="contact.wa" data-i18n-aria="contact.wa">Chat on WhatsApp</a>
+  <dialog id="mail-dialog" class="mail-dialog" aria-labelledby="mail-title">
+    <div class="mail-box">
+      <button type="button" class="mail-close" data-mail-close data-i18n-aria="mail.close"
+        aria-label="Close">&times;</button>
 
+      <h2 id="mail-title" data-i18n="mail.title">Contact DWIIRA</h2>
+      <p class="mail-lead" data-i18n="mail.lead">Choose how you'd like to reach us.</p>
+
+      <button type="button" class="btn mail-copy-btn" data-mail-copy>
+        <span data-i18n="mail.copy">Copy email address</span>
+      </button>
+      <span class="mail-address" data-mail-address></span>
+
+      <div class="mail-sep" data-i18n="mail.or">Or write a message</div>
+
+      <div class="mail-to"><b data-i18n="mail.to">To</b><span data-mail-address></span></div>
+
+      <label class="mail-field">
+        <span data-i18n="mail.name">Your name or phone (optional)</span>
+        <input id="mail-name" type="text" autocomplete="name">
+      </label>
+      <label class="mail-field">
+        <span data-i18n="mail.subject">Subject</span>
+        <input id="mail-subject" type="text">
+      </label>
+      <label class="mail-field">
+        <span data-i18n="mail.message">Message</span>
+        <textarea id="mail-body"></textarea>
+      </label>
+
+      <div class="mail-actions">
+        <button type="button" class="btn" data-mail-app data-i18n="mail.app">Open in my email app</button>
+        <button type="button" class="btn alt" data-mail-gmail data-i18n="mail.gmail">Open in Gmail</button>
+      </div>
+      <p class="mail-hint" data-i18n="mail.hint"></p>
+      <p class="mail-status" id="mail-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
   <script src="js/main.js"></script>
   <script src="js/slider.js"></script>
   <script src="js/gallery.js"></script>
@@ -230,8 +268,10 @@
   <script src="js/lang/fr.js"></script>
   <script src="js/lang/ar.js"></script>
   <script src="js/lang/extra.js"></script>
+  <script src="js/lang/mail-lang.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/nav.js"></script>
+  <script src="js/mail.js"></script>
 </body>
 
 </html>

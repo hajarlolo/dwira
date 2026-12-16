@@ -5,7 +5,7 @@
   var btn = document.querySelector(".menu-btn");
 
   function updateWA() {
-    var msg = window.t ? window.t("hello") : "";
+    var msg = window.t ? window.t("wa.msg") : "";
     document.querySelectorAll("[data-wa]").forEach(function (a) {
       a.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
       a.target = "_blank"; a.rel = "noopener";
